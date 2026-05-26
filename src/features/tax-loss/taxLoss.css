@@ -4,6 +4,18 @@
   color: #0b1220;
 }
 
+.kx-super-main-container {
+  margin: 10px auto;
+  padding: 0 18px;
+  max-width: 1320px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: left;
+  justify-content: left;
+  text-align: left;
+}
+
 .kx-topbar {
   height: 56px;
   display: flex;
@@ -54,8 +66,14 @@
 
 .kx-main {
   max-width: 1120px;
-  margin: 0 auto;
-  padding: 22px 18px 28px;
+  margin: 0;
+  padding-top: 18px;
+  padding-bottom: 2px;
+  flex-direction: column;
+  justify-content: left;
+  align-items: left;
+  text-align: left;
+  font-size: 16px;
 }
 
 .kx-titleRow {
@@ -148,11 +166,13 @@
 }
 
 .kx-card {
+  width: 100%;
   border-radius: 14px;
   padding: 14px;
   color: #fff;
   position: relative;
   overflow: hidden;
+  text-align: left;
 }
 .kx-card--pre {
   background: #fff;
@@ -165,11 +185,13 @@
 }
 
 .kx-card__header {
+  width: 100%;
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
   gap: 12px;
   margin-bottom: 10px;
+  text-align: right;
 }
 .kx-card__title {
   margin: 0;
@@ -180,15 +202,18 @@
 .kx-card__cols {
   display: grid;
   grid-auto-flow: column;
-  gap: 18px;
+  gap: 40px;
   font-size: 12px;
   opacity: 0.85;
   font-weight: 600;
+  text-align: right;
+  margin-left: auto;
 }
 
 .kx-card__rows {
   display: grid;
-  gap: 8px;
+  gap: 12px;
+  margin-top: 5px;
 }
 .kx-card__row {
   display: grid;
@@ -221,17 +246,17 @@
 .kx-card__realised {
   display: flex;
   align-items: baseline;
-  justify-content: space-between;
+
   gap: 12px;
 }
 .kx-card__realisedLabel {
-  font-size: 12px;
+  font-size: 18px;
   opacity: 0.9;
-  font-weight: 700;
+  font-weight: 800;
 }
 .kx-card__realisedValue {
   font-size: 22px;
-  font-weight: 800;
+  font-weight: 900;
   letter-spacing: -0.4px;
   font-variant-numeric: tabular-nums;
 }
@@ -276,7 +301,7 @@
 .kx-tr {
   min-width: 920px;
   display: grid;
-  grid-template-columns: 44px 240px 150px 140px 140px 140px 140px;
+  grid-template-columns: 44px 330px 230px 140px 140px 140px 140px;
   gap: 0;
   border-bottom: 1px solid rgba(16, 24, 40, 0.06);
   align-items: stretch;
@@ -295,7 +320,9 @@
   font-size: 12px;
   color: #0b1220;
   display: flex;
-  align-items: center;
+  align-items: left;
+  justify-content: left;
+  text-align: left;
 }
 .kx-tr--head .kx-td {
   padding-top: 10px;
@@ -303,6 +330,8 @@
 }
 .kx-td--check {
   justify-content: center;
+  /* width: 44px; */
+  /* height: 44px; */
 }
 .kx-td input[type="checkbox"] {
   width: 16px;
@@ -325,12 +354,13 @@
   background: #f1f5f9;
 }
 .kx-asset__sym {
-  font-weight: 800;
-  color: #0b1220;
+  color: #64748b;
+  font-size: 11px;
+  margin-top: 2px;
 }
 .kx-asset__name {
-  font-size: 11px;
-  color: #64748b;
+  font-weight: 800;
+  color: #0b1220;
   max-width: 190px;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -338,7 +368,10 @@
 }
 
 .kx-stack {
-  display: grid;
+  display: flex;
+  flex-direction: column;
+  align-items: left;
+  justify-content: left;
   gap: 2px;
 }
 .kx-main {

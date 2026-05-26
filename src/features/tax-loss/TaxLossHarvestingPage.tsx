@@ -99,8 +99,8 @@ function GainsCard(props: {
       className={`kx-card kx-card--${props.variant}`}
       aria-label={props.title}
     >
+      <h2 className="kx-card__title">{props.title}</h2>
       <header className="kx-card__header">
-        <h2 className="kx-card__title">{props.title}</h2>
         <div className="kx-card__cols">
           <span>Short-term</span>
           <span>Long-term</span>
@@ -133,8 +133,8 @@ function GainsCard(props: {
         <div className="kx-card__realised">
           <span className="kx-card__realisedLabel">
             {props.variant === "pre"
-              ? "Realised Capital Gains"
-              : "Effective Capital Gains"}
+              ? "Realised Capital Gains: "
+              : "Effective Capital Gains: "}
           </span>
           <span className="kx-card__realisedValue">
             {formatSignedINR(props.realisedValue)}
@@ -194,10 +194,10 @@ function HoldingsTable(props: {
           </div>
           <div className="kx-td kx-td--asset">Asset</div>
           <div className="kx-td">Holdings</div>
-          <div className="kx-td">Current Price</div>
+          <div className="kx-td">Total Current Value</div>
           <div className="kx-td">Short-term</div>
           <div className="kx-td">Long-term</div>
-          <div className="kx-td">Amount to Sell</div>
+          <div className="kx-td"> Amount to Sell</div>
         </div>
 
         {visible.map((h, visibleIdx) => {
@@ -228,25 +228,26 @@ function HoldingsTable(props: {
                     loading="lazy"
                   />
                   <div className="kx-asset__meta">
-                    <div className="kx-asset__sym">{h.coin}</div>
                     <div className="kx-asset__name">{h.coinName}</div>
+                    <div className="kx-asset__sym">{h.coin}</div>
                   </div>
                 </div>
               </div>
               <div className="kx-td">
                 <div className="kx-stack">
-                  <div className="kx-main">
-                    {formatNumber(h.totalHolding, { maximumFractionDigits: 6 })}
+                  <div className="kx-main kx-main--total">
+                    {formatNumber(h.totalHolding, { maximumFractionDigits: 6 })}{" "}
+                    <span className="kx-asset__sym">{h.coin}</span>
                   </div>
-                  <div className="kx-sub">
-                    {formatINR(h.averageBuyPrice, { maximumFractionDigits: 2 })}
-                  </div>
-                </div>
-              </div>
-              <div className="kx-td">
-                <div className="kx-stack">
-                  <div className="kx-main">
+                  <div className="kx-sub kx-sub--currentPrice">
                     {formatINR(h.currentPrice, { maximumFractionDigits: 2 })}
+                  </div>
+                </div>
+              </div>
+              <div className="kx-td">
+                <div className="kx-stack">
+                  <div className="kx-main kx-sub--average">
+                    {formatINR(h.averageBuyPrice, { maximumFractionDigits: 2 })}
                   </div>
                 </div>
               </div>
@@ -256,7 +257,8 @@ function HoldingsTable(props: {
                     {formatSignedINR(h.stcg.gain, { maximumFractionDigits: 2 })}
                   </div>
                   <div className="kx-sub">
-                    {formatNumber(h.stcg.balance, { maximumFractionDigits: 6 })}
+                    {formatNumber(h.stcg.balance, { maximumFractionDigits: 6 })}{" "}
+                    {h.coin}
                   </div>
                 </div>
               </div>
@@ -266,7 +268,8 @@ function HoldingsTable(props: {
                     {formatSignedINR(h.ltcg.gain, { maximumFractionDigits: 2 })}
                   </div>
                   <div className="kx-sub">
-                    {formatNumber(h.ltcg.balance, { maximumFractionDigits: 6 })}
+                    {formatNumber(h.ltcg.balance, { maximumFractionDigits: 6 })}{" "}
+                    {h.coin}
                   </div>
                 </div>
               </div>
@@ -404,7 +407,7 @@ export function TaxLossHarvestingPage() {
         </button>
       </header>
 
-      <main className="kx-main">
+      <main className="kx-super-main-container">
         <div className="kx-titleRow">
           <h1 className="kx-h1">Tax Harvesting</h1>
           <a className="kx-link" href="#" onClick={(e) => e.preventDefault()}>
